@@ -1,5 +1,5 @@
 <Project>
   <ItemGroup>
-    <PackageReference Include="Marimo.ExpressionTreeParserCombinators" Version="0.1.0" />
+    <PackageReference Include="Marimo.ExpressionTreeParserCombinators" Version="0.1.1" />
   </ItemGroup>
 </Project>
