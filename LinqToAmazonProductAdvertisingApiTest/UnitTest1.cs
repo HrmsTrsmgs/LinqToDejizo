@@ -1,8 +1,5 @@
-using ChainingAssertion;
-using Marimo.LinqToAmazonProductAdvertisingApi;
+Ôªøusing Marimo.LinqToAmazonProductAdvertisingApi;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Configuration.Memory;
-using Microsoft.Extensions.DependencyModel;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -21,7 +18,7 @@ namespace LinqToAmazonProductAdvertisingApiTest
         {
             var config =
                 new ConfigurationBuilder()
-                .SetBasePath(new DirectoryInfo(Directory.GetCurrentDirectory()).Parent.Parent.Parent.FullName)
+                .SetBasePath(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..")))
                 .AddJsonFile(@"appsettings.json")
                 .AddJsonFile(@"secretsettings.json", true)
                 .Build();
@@ -34,10 +31,10 @@ namespace LinqToAmazonProductAdvertisingApiTest
 
             var query =
                 from book in source.Books
-                where book.IncludeKeyword("\"èâÇﬂÇƒÇÃRuby\"")
+                where book.IncludeKeyword("\"Âàù„ÇÅ„Å¶„ÅÆRuby\"")
                 select book.Title;
 
-            query.First().Is("èâÇﬂÇƒÇÃRuby");
+            query.First().Should().Be("Âàù„ÇÅ„Å¶„ÅÆRuby");
         }
     }
 }
