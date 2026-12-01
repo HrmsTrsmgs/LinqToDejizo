@@ -1,4 +1,4 @@
-﻿using Marimo.ExpressionParserCombinator;
+﻿using Marimo.ExpressionTreeParserCombinators;
 using Marimo.LinqToDejizo.DejizoEntity;
 using System;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Threading.Tasks;
-using static Marimo.ExpressionParserCombinator.ParserCreaters;
+using static Marimo.ExpressionTreeParserCombinators.ParserCreaters;
 
 namespace Marimo.LinqToDejizo
 {
@@ -249,17 +249,6 @@ namespace Marimo.LinqToDejizo
             return condition;
         }
 
-        public override string GetQueryText(Expression expression)
-        {
-            try
-            {
-                return "query text";
-                return expression?.ToString() ?? "null";
-            }
-            catch
-            {
-                return "query text";
-            }
-        }
+        public override string GetQueryText(Expression expression) => "query text";
     }
 }

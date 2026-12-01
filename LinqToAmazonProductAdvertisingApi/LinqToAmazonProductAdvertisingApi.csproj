@@ -6,6 +6,6 @@
     <RootNamespace>Marimo.LinqToAmazonProductAdvertisingApi</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup><ProjectReference Include="../ExpressionParser/ExpressionParserCombinator.csproj" /></ItemGroup>
+  <Import Project="../LinqClients.props" />
 
 </Project>
