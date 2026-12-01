@@ -140,6 +140,7 @@ namespace Marimo.LinqToDejizo
             return (T)constantExpression.Value;
         }
 
+#nullable enable
         private SearchCondition ParseLinqRoot(Expression expression)
         {
             var condition = new SearchCondition();
@@ -181,13 +182,13 @@ namespace Marimo.LinqToDejizo
 
             var query =
                 _((IQueryable<object> c) => c.Where(x => true),
-                    arguments: new[] { null, whereFunc })
+                    arguments: [null, whereFunc])
                 |
                 _((IQueryable<object> c) => c.Select(x => x),
                     arguments: new ExpressionParser[]
                     {
                         MethodCall(
-                            arguments:new[]{ null, whereFunc }),
+                            arguments: [null, whereFunc]),
                         Unary(
                             operand: selectLambda)
                     });
@@ -218,9 +219,9 @@ namespace Marimo.LinqToDejizo
 
             selectLambda.Action = l => condition.SelectLambda = l;
 
-            (string Word, string Match) tempCondition = (null, null);
-            constWord.Action = x => tempCondition.Word =GetValue<string>(x);
-            valiableWord.Action = x => tempCondition.Word = GetValue<string>(x);
+            (string? Word, string? Match) tempCondition = default;
+            constWord.Action = x => tempCondition.Word = GetValue<string?>(x);
+            valiableWord.Action = x => tempCondition.Word = GetValue<string?>(x);
 
 
             header.Action = x => condition.Scope = "HEADWORD";

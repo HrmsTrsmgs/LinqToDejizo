@@ -1,4 +1,6 @@
-﻿using Marimo.ExpressionTreeParserCombinators;
+﻿#nullable enable
+
+using Marimo.ExpressionTreeParserCombinators;
 using Marimo.LinqToAmazonProductAdvertisingApi;
 using System;
 using System.Collections.Generic;
@@ -45,7 +47,7 @@ namespace Marimo.LinqToDejizo
                     ["AssociateTag"] = AssociateTag,
                     ["SearchIndex"] = "Books",
                     ["ResponseGroup"] = "Images,ItemAttributes",
-                    ["Keywords"] = ParseLinqRoot(expression)
+                    ["Keywords"] = ParseLinqRoot(expression) ?? string.Empty
                 };
                 return await FetchTitleAsync(Sign(parameters));
             }).GetAwaiter().GetResult();
@@ -89,7 +91,7 @@ namespace Marimo.LinqToDejizo
 
             var xml = XDocument.Parse(str);
 
-            var ns = xml.Root.Name.Namespace;
+            var ns = xml.Elements().Single().Name.Namespace;
             var errorMessageNodes = xml.Descendants(ns + "Message").ToList();
             if (errorMessageNodes.Any())
             {
@@ -104,13 +106,13 @@ namespace Marimo.LinqToDejizo
         public override string GetQueryText(Expression expression) => "query text";
         class ParamComparer : IComparer<string>
         {
-            public int Compare(string p1, string p2)
+            public int Compare(string? p1, string? p2)
             {
                 return string.CompareOrdinal(p1, p2);
             }
         }
 
-        private string ParseLinqRoot(Expression expression)
+        private string? ParseLinqRoot(Expression expression)
         {
             var selectLambda = Lambda();
 
@@ -131,13 +133,13 @@ namespace Marimo.LinqToDejizo
 
             var query =
                 _((IQueryable<object> c) => c.Where(x => true),
-                    arguments: new[] { null, whereFunc })
+                    arguments: [null, whereFunc])
                 |
                 _((IQueryable<object> c) => c.Select(x => x),
                     arguments: new ExpressionParser[]
                     {
                         MethodCall(
-                            arguments:new[]{ null, whereFunc }),
+                            arguments: [null, whereFunc]),
                         Unary(
                             operand: selectLambda)
                     });
@@ -166,8 +168,8 @@ namespace Marimo.LinqToDejizo
 
             var wholeExtention = lastMethod | query;
 
-            string keyword = null;
-            singleCondition.Action = m => keyword = (string)((ConstantExpression)m.Arguments[0]).Value;
+            string? keyword = null;
+            singleCondition.Action = m => keyword = (string?)((ConstantExpression)m.Arguments[0]).Value;
 
             wholeExtention.Parse(expression);
 

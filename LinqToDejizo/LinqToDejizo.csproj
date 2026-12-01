@@ -5,7 +5,7 @@
     <AssemblyName>Marimo.LinqToDejizo</AssemblyName>
     <RootNamespace>Marimo.LinqToDejizo</RootNamespace>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Marimo</Authors>
     <Description>デ辞蔵 REST API の検索条件を組み立てる LINQ プロバイダーです。</Description>
     <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>

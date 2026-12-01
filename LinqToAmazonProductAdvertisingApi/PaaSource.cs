@@ -1,4 +1,6 @@
-﻿using Marimo.LinqToDejizo;
+﻿#nullable enable
+
+using Marimo.LinqToDejizo;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +25,6 @@ namespace Marimo.LinqToAmazonProductAdvertisingApi
             return true;
         }
 
-        public string Title { get; }
+        public string? Title { get; }
     }
 }
