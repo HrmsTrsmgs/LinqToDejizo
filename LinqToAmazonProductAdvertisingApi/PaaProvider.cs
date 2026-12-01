@@ -1,4 +1,4 @@
-﻿using Marimo.ExpressionParserCombinator;
+﻿using Marimo.ExpressionTreeParserCombinators;
 using Marimo.LinqToAmazonProductAdvertisingApi;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using static Marimo.ExpressionParserCombinator.ParserCreaters;
+using static Marimo.ExpressionTreeParserCombinators.ParserCreaters;
 
 namespace Marimo.LinqToDejizo
 {
@@ -101,18 +101,7 @@ namespace Marimo.LinqToDejizo
             return title.Value;
         }
 
-        public override string GetQueryText(Expression expression)
-        {
-            try
-            {
-                return "query text";
-                return expression?.ToString() ?? "null";
-            }
-            catch
-            {
-                return "query text";
-            }
-        }
+        public override string GetQueryText(Expression expression) => "query text";
         class ParamComparer : IComparer<string>
         {
             public int Compare(string p1, string p2)

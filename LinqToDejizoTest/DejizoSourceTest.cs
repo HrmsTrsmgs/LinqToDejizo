@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using Xunit;
 using System.Linq;
-using ChainingAssertion;
 
 namespace Marimo.LinqToDejizo.Test
 {
@@ -19,7 +18,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            query.Count().Is(11);
+            query.Count().Should().Be(11);
         }
 
         [Fact]
@@ -30,7 +29,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("take")
                 select item;
 
-            query.Count().Is(6);
+            query.Count().Should().Be(6);
         }
 
         [Fact]
@@ -41,7 +40,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            query.Count().Is(11);
+            query.Count().Should().Be(11);
         }
 
         [Fact]
@@ -52,7 +51,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.EndsWith("dict")
                 select item;
 
-            query.Count().Is(10);
+            query.Count().Should().Be(10);
         }
 
         [Fact]
@@ -63,7 +62,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.Contains("dict")
                 select item;
 
-            query.Count().Is(45);
+            query.Count().Should().Be(45);
         }
 
         [Fact]
@@ -74,7 +73,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText == "dictionary"
                 select item;
 
-            query.Count().Is(1);
+            query.Count().Should().Be(1);
         }
 
         [Fact]
@@ -86,7 +85,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText == word
                 select item;
 
-            query.Count().Is(1);
+            query.Count().Should().Be(1);
         }
 
 
@@ -99,7 +98,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText == obj.word
                 select item;
 
-            query.Count().Is(1);
+            query.Count().Should().Be(1);
         }
 
         [Fact]
@@ -110,7 +109,7 @@ namespace Marimo.LinqToDejizo.Test
                 where "dictionary" == item.HeaderText
                 select item;
 
-            query.Count().Is(1);
+            query.Count().Should().Be(1);
         }
 
         [Fact]
@@ -122,7 +121,7 @@ namespace Marimo.LinqToDejizo.Test
                 where word == item.HeaderText
                 select item;
 
-            query.Count().Is(1);
+            query.Count().Should().Be(1);
         }
 
         [Fact]
@@ -135,7 +134,7 @@ namespace Marimo.LinqToDejizo.Test
 
             foreach (var item in query)
             {
-                item.BodyText.Is("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
+                item.BodyText.Should().Be("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
                 break;
             }
         }
@@ -148,7 +147,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            query.First().BodyText.Is("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
+            query.First().BodyText.Should().Be("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
         }
 
         [Fact]
@@ -159,7 +158,8 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("xxx")
                 select item;
 
-            Assert.Throws<InvalidOperationException>(() => query.First());
+            var execute = () => query.First();
+            execute.Should().ThrowExactly<InvalidOperationException>();
         }
 
         [Fact]
@@ -170,7 +170,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            query.FirstOrDefault().BodyText.Is("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
+            query.FirstOrDefault().BodyText.Should().Be("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
         }
 
         [Fact]
@@ -181,7 +181,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("xxx")
                 select item;
 
-            query.FirstOrDefault().IsNull();
+            query.FirstOrDefault().Should().BeNull();
         }
 
         [Fact]
@@ -192,7 +192,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText == "dictionary"
                 select item;
 
-            query.Single().BodyText.Is("『辞書』，辞典，字引き");
+            query.Single().BodyText.Should().Be("『辞書』，辞典，字引き");
         }
 
         [Fact]
@@ -203,7 +203,8 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("xxx")
                 select item;
 
-            Assert.Throws<InvalidOperationException>(() => query.Single());
+            var execute = () => query.Single();
+            execute.Should().ThrowExactly<InvalidOperationException>();
         }
 
         [Fact]
@@ -214,7 +215,8 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            Assert.Throws<InvalidOperationException>(() => query.Single());
+            var execute = () => query.Single();
+            execute.Should().ThrowExactly<InvalidOperationException>();
         }
         [Fact]
         public void 英和辞書で取得したものに対してSingleOrDefaultが使えます()
@@ -224,7 +226,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText == "dictionary"
                 select item;
 
-            query.SingleOrDefault().BodyText.Is("『辞書』，辞典，字引き");
+            query.SingleOrDefault().BodyText.Should().Be("『辞書』，辞典，字引き");
         }
 
         [Fact]
@@ -235,7 +237,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("xxx")
                 select item;
 
-            query.SingleOrDefault().IsNull();
+            query.SingleOrDefault().Should().BeNull();
         }
 
         [Fact]
@@ -246,7 +248,8 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            Assert.Throws<InvalidOperationException>(() => query.Single());
+            var execute = () => query.Single();
+            execute.Should().ThrowExactly<InvalidOperationException>();
         }
 
         [Fact]
@@ -257,8 +260,8 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            query.ToArray().IsInstanceOf<DejizoItem[]>();
-            query.ToArray().Count().Is(11);
+            query.ToArray().Should().BeOfType<DejizoItem[]>();
+            query.ToArray().Should().HaveCount(11);
         }
 
         [Fact]
@@ -269,8 +272,8 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item;
 
-            query.ToList().IsInstanceOf<List<DejizoItem>>();
-            query.ToList().Count().Is(11);
+            query.ToList().Should().BeOfType<List<DejizoItem>>();
+            query.ToList().Should().HaveCount(11);
         }
 
         [Fact]
@@ -281,7 +284,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item.BodyText;
 
-            query.First().Is("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
+            query.First().Should().Be("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
         }
 
         [Fact]
@@ -292,7 +295,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select item.HeaderText;
 
-            query.First().Is("dict.");
+            query.First().Should().Be("dict.");
         }
 
         [Fact]
@@ -303,8 +306,8 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dict")
                 select new { item.HeaderText, item.BodyText };
 
-            query.First().HeaderText.Is("dict.");
-            query.First().BodyText.Is("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
+            query.First().HeaderText.Should().Be("dict.");
+            query.First().BodyText.Should().Be("ｄｉｃｔａｔｉｏｎ	ｄｉｃｔａｔｏｒ	ｄｉｃｔｉｏｎａｒｙ");
         }
 
         [Fact]
@@ -317,7 +320,7 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.Contains("dict")
                 select item;
 
-            query.ToArray().Count().Is(45);
+            query.ToArray().Should().HaveCount(45);
 
             DejizoClient.PageSize = 1000;
         }
@@ -330,9 +333,9 @@ namespace Marimo.LinqToDejizo.Test
                 where item.HeaderText.StartsWith("dic") && item.HeaderText.EndsWith("ry")
                 select item;
 
-            query.Count().Is(1);
+            query.Count().Should().Be(1);
 
-            query.ToArray().All(x => x.HeaderText.StartsWith("dic") && x.HeaderText.EndsWith("ry")).IsTrue();
+            query.ToArray().All(x => x.HeaderText.StartsWith("dic") && x.HeaderText.EndsWith("ry")).Should().BeTrue();
         }
     }
 }
