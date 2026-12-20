@@ -1,5 +1,7 @@
 # LinqToDejizo の作業指示
 
+共通指示 `2026-12-21.1`（`codex-workflows` の `6f267b300ffaaa925d8109001376ec5607e17735`）をこの文書の旧共通版指定より優先する。TDD手順の版とプロジェクト固有の制約は変えない。
+
 ## 作業範囲
 
 - デ辞蔵と Amazon Product Advertising API の LINQ クライアントは、同じソリューション内の別プロジェクトである。式ツリー解析ライブラリの移行では、[移行元のプロジェクト](ExpressionParser/ExpressionParserCombinator.csproj) と両クライアントのプロジェクト参照を照合する。
