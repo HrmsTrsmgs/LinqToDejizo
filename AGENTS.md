@@ -7,7 +7,7 @@
 
 ## 共通指示と検証
 
-- 個人共通の `AGENTS.md` を適用できる環境では、C#/.NET の変更・レビューに `csharp-conventions`、振る舞いの追加・変更と不具合修正に `tdd-workflow` を使う。 Greenチェックには共通TDD手順 `2026-12-20.1`（`codex-workflows` の `5c4ddd40e4915389505a5bb44f8e722bc395915d`）を適用する。
+- 個人共通の `AGENTS.md` を適用できる環境では、C#/.NET の変更・レビューに `csharp-conventions`、振る舞いの追加・変更と不具合修正に `tdd-workflow` を使う。 Greenチェックには共通TDD手順 `2026-12-20.2`（`codex-workflows` の `c258a3383d48d588c46707ae4dd5aca0d07c645f`）を適用する。
 - 共通指示を利用できない環境でも、振る舞いの変更は期待結果を示すテストから始め、意図した失敗を確認する。変更後は対象のビルド、関連テスト、静的検査を行う。
 
 ## Git とプルリクエスト
